@@ -145,6 +145,10 @@ publications:
 
 # ---------------------------------------------------------------- Research cards (home only)
 research_cards:
+  - tag: Robotics
+    title: Surgical Robotics & Robot Learning
+    text: Vision-Language-Action (VLA) models and world models for autonomous and humanoid surgical-assistant robots.
+    logos: []
   - tag: Multimodal
     title: Multi-modal Cancer Prognosis Prediction
     text: Survival prediction for cancer patients using CT images, pathological images (WSI), and genomic data under missing-modality settings.
@@ -184,6 +188,11 @@ logos:
 
 # ---------------------------------------------------------------- Research areas (CV only)
 research_areas:
+  - title: Surgical Robotics and Robot Learning
+    tag: Robotics
+    bullets:
+      - Vision-Language-Action (VLA) models and world models for autonomous surgical robots.
+      - Humanoid surgical-assistant robots that hold the endoscope, hand over instruments, and retract tissue in the operating room.
   - title: Multi-modal Cancer Prognosis Prediction
     tag: Medical
     bullets:
@@ -217,6 +226,20 @@ patents:
 
 # ---------------------------------------------------------------- Research projects (CV only)
 research_experience:
+  - title: "ORchestra: Trustworthy VLA-based Humanoid Surgical-Assistant Robot"
+    org: Samsung Medical Center · Korean ARPA-H Project
+    location: Seoul, Korea
+    start: Sep. 2026
+    end: Present
+    bullets:
+      - Developing humanoid robots that take on the roles of scrub nurse, scopist, and assistant in the operating room, based on vision-language-action models (PAIR-S).
+  - title: AURORA Lab — AI-based Surgical Robot Innovation Lab
+    org: Samsung Medical Center · Ministry of Health and Welfare
+    location: Seoul, Korea
+    start: Sep. 2026
+    end: Present
+    bullets:
+      - Building an innovation lab that turns unmet clinical needs into embodied-AI surgical robots, from development through commercialization.
   - title: Segmentation of Oral Cancer and Lymph Node Metastasis from Head CT
     org: Finance All Solutions Co. · Project Manager
     location: Seoul, Korea
