@@ -227,14 +227,14 @@ patents:
 # ---------------------------------------------------------------- Research projects (CV only)
 research_experience:
   - title: "ORchestra: Trustworthy VLA-based Humanoid Surgical-Assistant Robot"
-    org: Samsung Medical Center · Korean ARPA-H Project · Participating Researcher
+    org: Samsung Medical Center · Korean ARPA-H Project
     location: Seoul, Korea
     start: Sep. 2026
     end: Present
     bullets:
       - Developing humanoid robots that take on the roles of scrub nurse, scopist, and assistant in the operating room, based on vision-language-action models (PAIR-S).
   - title: AURORA Lab — AI-based Surgical Robot Innovation Lab
-    org: Samsung Medical Center · Ministry of Health and Welfare · Participating Researcher
+    org: Samsung Medical Center · Ministry of Health and Welfare
     location: Seoul, Korea
     start: Sep. 2026
     end: Present
