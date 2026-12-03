@@ -7,3 +7,6 @@
 - Check a change locally with `python scripts/build.py --no-pdf` (validates the data and renders HTML).
 - After the workflow finishes, the owner also keeps a copy of `assets/CV.pdf` as `CV.pdf`
   in their local CV folder.
+- The owner also has a claude.ai artifact "Kyungwon Kim CV" (https://claude.ai/artifact/FBSqD47XhysUqVVce59iuV).
+  After each CV update run `python scripts/build.py --no-pdf && python scripts/build_artifact.py`
+  and republish `build/cv-artifact.html` to that URL (artifacts cannot load the live site themselves).
