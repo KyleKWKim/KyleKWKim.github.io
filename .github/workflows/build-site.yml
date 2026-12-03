@@ -1,0 +1,73 @@
+name: Build site and CV
+
+# data/cv.yml is the single source of truth. This workflow regenerates
+# index.html, cv.html and assets/CV.pdf from it and commits the result.
+# On pull requests it only builds, and uploads the output for preview.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/**
+      - templates/**
+      - scripts/build.py
+      - scripts/requirements.txt
+      - .github/workflows/build-site.yml
+  pull_request:
+    paths:
+      - data/**
+      - templates/**
+      - scripts/build.py
+      - scripts/requirements.txt
+      - .github/workflows/build-site.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          pip install -r scripts/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Build index.html, cv.html and CV.pdf
+        run: python scripts/build.py
+
+      - name: Upload preview (pull requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: |
+            index.html
+            cv.html
+            assets/CV.pdf
+
+      - name: Commit generated files
+        if: github.event_name != 'pull_request'
+        run: |
+          git add index.html cv.html assets/CV.pdf
+          if git diff --cached --quiet; then
+            echo "Generated files unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build site and CV.pdf from data/cv.yml"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

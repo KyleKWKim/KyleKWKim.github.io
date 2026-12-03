@@ -1,0 +1,359 @@
+# =====================================================================
+#  SINGLE SOURCE OF TRUTH for the homepage (index.html), the web CV
+#  (cv.html) and the PDF CV (assets/CV.pdf).
+#
+#  Edit ONLY this file (and images under publication_figures/ or logos/).
+#  On every push to main, .github/workflows/build-site.yml runs
+#  scripts/build.py, which regenerates index.html, cv.html and
+#  assets/CV.pdf and commits them. Do not edit those three by hand:
+#  the next build overwrites them.
+#
+#  Conventions
+#  - Lists are newest first.
+#  - Strings may contain inline HTML such as <strong>; the CV strips the
+#    tags where it shows plain text.
+#  - "Kyungwon Kim" in an author list is highlighted automatically.
+#  - Fields marked "home only" / "CV only" appear on one page only.
+# =====================================================================
+
+profile:
+  name: Kyungwon Kim
+  suffix: ", Ph.D."
+  headline: Research Scientist · Medical AI & Surgical Robotics          # homepage
+  cv_headline: Senior Research Scientist · Medical AI & Surgical Robotics  # CV
+  email: gmkgw93@gmail.com
+  website: https://kylekwkim.github.io
+  github: KyleKWKim
+  scholar: https://scholar.google.com/citations?user=k55Y4Z4AAAAJ&hl=en
+  linkedin: https://www.linkedin.com/in/kyungwon-kim-61b018196
+  lab_name: MAI-Lab
+  lab_url: https://mai-lab.net
+  photo: photo.jpg
+  office:            # home only
+    - CREAI Center, Samsung Medical Center
+    - 81 Irwon-ro, Gangnam-gu
+    - Seoul 06351, Korea
+  meta:
+    home_title: Kyungwon Kim, Ph.D. | Medical AI & Surgical Robotics Research Scientist
+    home_description: Research Scientist at the Clinical Robotics and Embodied AI Research (CREAI) Center, Samsung Medical Center, working on medical AI, multimodal learning, surgical robotics, Physical AI, and world models
+    cv_description: Curriculum Vitae of Kyungwon Kim, Ph.D. — Senior Research Scientist at the Clinical Robotics and Embodied AI Research (CREAI) Center, Samsung Medical Center
+
+# Homepage bio and CV summary (one entry per paragraph).
+bio:
+  - I received my Ph.D. in Electrical and Electronic Engineering from <strong>Yonsei University</strong> (MAI-Lab), where I worked on multimodal learning for cancer prognosis using medical imaging, genomics, and clinical data.
+  - I am currently a research scientist at the <strong>Clinical Robotics and Embodied AI Research (CREAI) Center</strong> at <strong>Samsung Medical Center (SMC)</strong>. My research is expanding toward surgical robotics, Physical AI, and world models, with a focus on developing intelligent systems that can perceive, reason about, and interact with complex clinical environments.
+  - More broadly, my research interests span medical artificial intelligence, multimodal learning, computer vision, surgical robotics, and embodied intelligence.
+bio_closing: Feel free to reach out!   # home only
+
+# ---------------------------------------------------------------- News (home only)
+news:
+  - date: Sep 2026
+    text: Joined the <strong>Clinical Robotics and Embodied AI Research (CREAI) Center</strong> at <strong>Samsung Medical Center</strong> as a Senior Research Scientist
+  - date: Aug 2026
+    text: Received my <strong>Ph.D.</strong> in Electrical and Electronic Engineering from <strong>Yonsei University</strong>
+  - date: Feb 2026
+    text: Paper has been <strong>accepted to CVPR 2026</strong> in Denver Colorado, United States
+  - date: Sep 2024
+    text: Completed a 4-month on-site research visit at <strong>Mila</strong> in Montréal
+  - date: Jun 2024
+    text: Paper has been <strong>accepted to MICCAI 2024</strong> in Marrakesh, Morocco
+  - date: Oct 2023
+    text: <strong>3rd Place</strong> at MICCAI 2023 Challenge
+
+# ---------------------------------------------------------------- Professional experience
+experience:
+  - role: Senior Research Scientist
+    org: Samsung Medical Center
+    unit: Clinical Robotics and Embodied AI Research (CREAI) Center
+    location: Seoul, Korea
+    start: Sep. 2026
+    end: Present
+    bullets:
+      - Developing autonomous surgical robots with Vision-Language-Action (VLA) models and world models.
+  - role: Senior Research Engineer
+    org: Genoray
+    unit: AI Team, Imaging Group, FLEXLAB
+    location: Seoul, Korea
+    start: Jul. 2026
+    end: Sep. 2026
+    bullets:
+      - Developed AI-based methods to enhance X-ray image quality.
+
+# ---------------------------------------------------------------- Education
+education:
+  - degree: Ph.D. in Electrical and Electronic Engineering
+    school: Yonsei University
+    detail: "Advisor: Prof. Dosik Hwang, MAI-Lab"   # CV only
+    location: Seoul, Korea
+    start: Mar. 2019
+    end: Aug. 2026
+  - degree: B.S. in Electrical and Electronic Engineering
+    school: Yonsei University
+    location: Seoul, Korea
+    start: Mar. 2012
+    end: Feb. 2019
+
+# ---------------------------------------------------------------- Publications
+# venue + year form the label ("CVPR 2026"). metric is optional
+# (shown after the venue). paper.label is the link text on the CV.
+publications:
+  - title: "MUST: Modality-Specific Representation-Aware Transformer for Diffusion-Enhanced Survival Prediction with Missing Modality"
+    authors: [Kyungwon Kim, Dosik Hwang]
+    venue: CVPR
+    year: 2026
+    metric: h5-index 450
+    date: Jun. 2026
+    location: Denver, CO, USA
+    paper: {label: arXiv, url: "https://arxiv.org/abs/2603.26071"}
+    code: https://github.com/KyleKWKim/MUST
+    figure: publication_figures/CVPR2026.png
+  - title: LLM-guided Multi-modal Multiple Instance Learning for 5-year Overall Survival Prediction of Lung Cancer
+    authors: [Kyungwon Kim, Yongmoon Lee, Doohyun Park, Taejoon Eo, Daemyung Youn, Hyesang Lee, Dosik Hwang]
+    venue: MICCAI
+    year: 2024
+    metric: FWCI 5.09
+    date: Oct. 2024
+    location: Marrakesh, Morocco
+    paper: {label: Paper, url: "https://link.springer.com/chapter/10.1007/978-3-031-72384-1_23"}
+    code: https://github.com/KyleKWKim/LLM-guided-Multimodal-MIL
+    figure: publication_figures/MICCAI2024.PNG
+  - title: "M3F: Multi-Field-of-View Feature Fusion Network for Aortic Vessel Tree Segmentation in CT Angiography"
+    authors: [Yunsu Byeon, Hyeseong Kim, Kyungwon Kim, Doohyun Park, Euijoon Choi, Dosik Hwang]
+    venue: MICCAI Challenge
+    year: 2023
+    note: MICCAI Challenge on Segmentation of the Aorta   # CV only
+    date: Oct. 2023
+    location: Vancouver, Canada
+    paper: {label: Paper, url: "https://link.springer.com/chapter/10.1007/978-3-031-53241-2_1"}
+    figure: publication_figures/MICCAI2023.PNG
+  - title: Deep residual network with data consistency for subsampled Fourier Ptychographic Microscopy
+    authors: [Hyeongyu Kim, Kyungwon Kim, Kyungchul Lee, Taejoon Eo, Seungah Lee, Dosik Hwang]
+    venue: SPIE Photonics West
+    year: 2022
+    date: Jan. 2022
+    location: San Francisco, USA
+    paper: {label: Paper, url: "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/0/PC119700/Deep-residual-network-with-data-consistency-for-subsampled-Fourier-ptychographic/10.1117/12.2609572.full"}
+    figure: publication_figures/PhotonicsWest2022.PNG
+  - title: Are Two MR Images Enough to Generate the Third One Accurately? – Clinically Feasible Fat Suppression of Lumbar Spine MRI from T1w and T2w Images Only
+    authors: [Sewon Kim, Hanbyol Jang, Kyungwon Kim, Hyeon Gyu Kim, Young Han Lee, Sungjun Kim, Dosik Hwang]
+    venue: ISMRM & SMRT
+    year: 2020
+    date: Aug. 2020
+    location: Virtual
+    paper: {label: Abstract, url: "https://archive.ismrm.org/2020/2663.html"}
+    figure: publication_figures/ISMRM2020.png
+
+# ---------------------------------------------------------------- Research cards (home only)
+research_cards:
+  - tag: Robotics
+    title: Surgical Robotics & Robot Learning
+    text: Vision-Language-Action (VLA) models and world models for autonomous and humanoid surgical-assistant robots.
+    logos: []
+  - tag: Multimodal
+    title: Multi-modal Cancer Prognosis Prediction
+    text: Survival prediction for cancer patients using CT images, pathological images (WSI), and genomic data under missing-modality settings.
+    logos: [yonsei]
+  - tag: Clinical Report
+    title: Clinical Report Generation
+    text: LLM-based approaches for generating clinical reports including findings and impressions from 3D CT images.
+    logos: [yonsei, mila]
+  - tag: 3D CT
+    title: Segmentation & Classification
+    text: Automatic detection of cancer regions in radiological images.
+    logos: [yonsei, fasolution, aemasue]
+  - tag: X-ray
+    title: Self-supervised X-ray Denoising
+    text: Deep learning methods for denoising low-dose X-ray images without paired supervision.
+    logos: [yonsei, rayence]
+  - tag: Optical Microscopy
+    title: Fourier Ptychographic Microscopy
+    text: Deep learning-based reconstruction of high-resolution optical images from multiple low-resolution acquisitions.
+    logos: [yonsei]
+  - tag: 3D CT
+    title: Landmark Detection
+    text: Detection of landmarks in 3D craniofacial CT for identifying congenital anomalies.
+    logos: [yonsei, fasolution]
+  - tag: 3D STL scan
+    title: Navigation Implant
+    text: Finding the optimal implant location using tooth scan data.
+    logos: [yonsei, osstem]
+
+logos:
+  yonsei: {src: logos/yonsei_03.jpg, alt: Yonsei University}
+  mila: {src: logos/mila_purple.png, alt: Mila}
+  fasolution: {src: logos/fasolution.png, alt: FA Solution}
+  aemasue: {src: logos/aemasue.png, alt: Aemasue}
+  rayence: {src: logos/rayence.png, alt: Rayence}
+  osstem: {src: logos/osstem.png, alt: OSSTEM}
+
+# ---------------------------------------------------------------- Research areas (CV only)
+research_areas:
+  - title: Surgical Robotics and Robot Learning
+    tag: Robotics
+    bullets:
+      - Vision-Language-Action (VLA) models and world models for autonomous surgical robots.
+      - Humanoid surgical-assistant robots that hold the endoscope, hand over instruments, and retract tissue in the operating room.
+  - title: Multi-modal Cancer Prognosis Prediction
+    tag: Medical
+    bullets:
+      - Survival prediction for lung cancer patients using CT images, pathological images, and clinical data.
+      - Prognosis prediction for multiple cancer types using pathological images and genomic data under missing-modality settings.
+  - title: Segmentation and Classification in X-ray and CT Images
+    tag: Medical
+    bullets:
+      - Methods for automatic detection of anatomical or pathological regions in radiological images and disease classification based on image features.
+  - title: Self-supervised Denoising of Low-dose X-ray Images
+    tag: Medical
+    bullets:
+      - Deep learning–based methods for denoising low-dose X-ray images to approximate high-dose image quality without paired supervision.
+  - title: Clinical Report Generation from 3D CT
+    tag: Medical
+    bullets:
+      - Large Language Model (LLM)–based approaches for generating clinical reports, including findings and impressions, from 3D CT images.
+  - title: Deep-Learning-based Fourier Ptychographic Microscopy (FPM)
+    tag: Optics
+    bullets:
+      - Techniques for reconstructing high-resolution optical images with a large field of view from multiple low-resolution images acquired under physical constraints.
+
+# ---------------------------------------------------------------- Patents (CV only)
+patents:
+  - year: 2026
+    text: Method and Apparatus for Multimodal Data Analysis Supporting Missing Modalities Using Algebraic Representation Decomposition and Diffusion-Based Reconstruction, Application, KR 10-2026-0075495
+    country: Korea
+  - year: 2022
+    text: Method, Device and Recording Medium for Obtaining Parameter Data on an Object, Application, KR 10-2022-0039082
+    country: Korea
+
+# ---------------------------------------------------------------- Research projects (CV only)
+research_experience:
+  - title: "ORchestra: Trustworthy VLA-based Humanoid Surgical-Assistant Robot"
+    org: Samsung Medical Center · Korean ARPA-H Project
+    location: Seoul, Korea
+    start: Sep. 2026
+    end: Present
+    bullets:
+      - Developing humanoid robots that take on the roles of scrub nurse, scopist, and assistant in the operating room, based on vision-language-action models (PAIR-S).
+  - title: AURORA Lab — AI-based Surgical Robot Innovation Lab
+    org: Samsung Medical Center · Ministry of Health and Welfare
+    location: Seoul, Korea
+    start: Sep. 2026
+    end: Present
+    bullets:
+      - Building an innovation lab that turns unmet clinical needs into embodied-AI surgical robots, from development through commercialization.
+  - title: Segmentation of Oral Cancer and Lymph Node Metastasis from Head CT
+    org: Finance All Solutions Co. · Project Manager
+    location: Seoul, Korea
+    start: Nov. 2025
+    end: Aug. 2026
+    bullets:
+      - Developing deep learning–based methods to segment primary oral cancer lesions and metastatic lymph nodes from head CT scans collected from multiple institutions.
+  - title: Detection and Segmentation of Osteomyelitis of the Jaw from 3D Dental CT
+    org: Finance All Solutions Co. · Project Manager
+    location: Seoul, Korea
+    start: Jul. 2024
+    end: Jun. 2025
+    bullets:
+      - Classifying the presence of osteomyelitis and identifying its precise location using 3D oral CT scans collected from six institutions.
+  - title: Landmark Detection in Craniofacial 3D CT Data of Congenital Anomalies
+    org: Finance All Solutions Co. · Project Manager
+    location: Seoul, Korea
+    start: Jul. 2024
+    end: Jun. 2025
+    bullets:
+      - Detection of 45 landmarks in 3D craniofacial CT data for identifying congenital anomalies.
+  - title: Report Generation from 3D CT using LLM
+    org: Mila × Probe Medical
+    location: Montréal, Canada
+    start: Jun. 2024
+    end: Sep. 2024
+    bullets:
+      - Participated in the ‘Seoul AI Hub × Mila Partnership’ as a researcher affiliated with Probe Medical.
+      - Development of a clinical report generating LLM from 3D CT.
+  - title: Prognosis Prediction of Lung Cancer via Multi-modality
+    org: Yonsei University × Probe Medical
+    location: Seoul, Korea
+    start: Sep. 2023
+    end: Oct. 2024
+    bullets:
+      - Government-funded AI Dataset Construction Project (NIA).
+      - Development of a 5-year overall survival prediction model using 3D CT, pathological images, and clinical data.
+  - title: Deep-learning-based Fourier Ptychographic Microscopy
+    org: Yonsei University
+    location: Seoul, Korea
+    start: Sep. 2020
+    end: Jan. 2022
+    bullets:
+      - Collaboration with the Optical Imaging Systems Laboratory (OISL), Yonsei University.
+  - title: Denoising in X-ray Images
+    org: Rayence Inc.
+    location: Seoul, Korea
+    start: Jun. 2021
+    end: Dec. 2022
+    bullets:
+      - Development of a deep learning model that denoises and enhances the quality of low-dose X-ray images, helping reduce patients’ X-ray exposure.
+  - title: Disease Classification and Segmentation for Pediatric Chest X-ray
+    org: Finance All Solutions Co.
+    location: Seoul, Korea
+    start: Jul. 2021
+    end: Dec. 2021
+    bullets:
+      - Development of a deep learning model that classifies specific diseases and localizes lesions in pediatric chest X-ray images; establishment of a pediatric chest X-ray dataset.
+  - title: Automatic Bone Segmentation in Cervical/Thoracic/Lumbar Spine Images
+    org: Rayence Inc.
+    location: Seoul, Korea
+    start: Sep. 2019
+    end: Sep. 2020
+    bullets:
+      - Development of an algorithm that automatically finds the spine in C/T/L spine X-ray images and calculates spinal curvature.
+  - title: Object Area Detection in X-ray Images
+    org: Rayence Inc.
+    location: Seoul, Korea
+    start: Sep. 2019
+    end: Mar. 2020
+    bullets:
+      - Development of a deep learning model that automatically extracts only the object area, excluding the background, from medical X-ray images.
+      - Deployed in a commercial product.
+  - title: Navigation Implant
+    org: Osstem Implant Co.
+    location: Seoul, Korea
+    start: Jan. 2019
+    end: Jun. 2020
+    bullets:
+      - Development of an algorithm to find the optimal implant location using tooth scan data consisting of 3D STL files.
+  - title: Collimator Area Detection in X-ray Images
+    org: Rayence Inc.
+    location: Seoul, Korea
+    start: Sep. 2018
+    end: Mar. 2019
+    bullets:
+      - Developed an algorithm that automatically removes the collimator area, which is unnecessary information in X-ray images.
+      - Deployed in a commercial product.
+
+# ---------------------------------------------------------------- Teaching (CV only)
+teaching:
+  intro: Teaching Assistant for Prof. Dosik Hwang, Department of Electrical and Electronic Engineering, Yonsei University
+  courses:
+    - {title: Advanced Topics in Biomedical Engineering, tag: Delivered lectures in English, start: Mar. 2026, end: Jun. 2026}
+    - {title: Deep Learning Lab, tag: Delivered lectures, start: Mar. 2022, end: Jun. 2022}
+    - {title: Introductory Digital Labs, start: Sep. 2021, end: Dec. 2021}
+    - {title: Biomedical Engineering Experiments, tag: Delivered lectures, start: Sep. 2020, end: Dec. 2020}
+    - {title: Digital Signal Processing, start: Mar. 2020, end: Jun. 2020}
+    - {title: Biomedical Engineering Experiments, tag: Delivered lectures, start: Sep. 2019, end: Dec. 2019}
+
+# ---------------------------------------------------------------- Awards
+# cv: one-line text on the CV. home_title / home_text / city: homepage card.
+awards:
+  - year: 2024
+    cv: Challenge Award, 2024 Yonsei Medical Center Big Data Challenge
+    location: Seoul, Korea
+    home_title: Yonsei Medical Center Big Data Challenge
+    home_text: Challenge Award
+    city: Seoul
+    icon: fa-award
+  - year: 2023
+    cv: 3rd Place, MICCAI 2023 Grand Challenge SEG.A. — Segmentation of the Aortic Vessel Tree
+    location: Vancouver, Canada
+    home_title: MICCAI 2023 SEG.A. Challenge
+    home_text: 3rd Place — Aortic Vessel Segmentation
+    city: Vancouver
+    icon: fa-trophy

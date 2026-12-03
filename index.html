@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- GENERATED FILE: do not edit. Edit data/cv.yml (content) or templates/ (layout); scripts/build.py rebuilds this page. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -887,7 +888,7 @@
     <div class="hero-content">
       <div class="hero-text">
         <h1>Kyungwon Kim, Ph.D.</h1>
-        <p class="subtitle">Research Scientist · Medical AI &amp; Surgical Robotics</p>
+        <p class="subtitle">Research Scientist · Medical AI & Surgical Robotics</p>
         <p class="bio">
           I received my Ph.D. in Electrical and Electronic Engineering from <strong>Yonsei University</strong> (MAI-Lab), where I worked on multimodal learning for cancer prognosis using medical imaging, genomics, and clinical data.
           <br><br>
@@ -951,12 +952,6 @@
           <strong>3rd Place</strong> at MICCAI 2023 Challenge
         </p>
       </div>
-      <!-- <div class="news-item">
-        <span class="news-date">2022</span>
-        <p class="news-content">
-          Patent applied: "Method, Device and Recording Medium for Obtaining Parameter Data on an Object"
-        </p>
-      </div> -->
     </div>
   </section>
 
@@ -983,7 +978,6 @@
   <section id="publications">
     <h2>Publications</h2>
     <div class="pub-list">
-      
       <div class="pub-item">
         <div class="pub-figure" onclick="openLightbox('publication_figures/CVPR2026.png')">
           <img src="publication_figures/CVPR2026.png" alt="CVPR 2026 Figure">
@@ -1000,7 +994,6 @@
           </div>
         </div>
       </div>
-      
       <div class="pub-item">
         <div class="pub-figure" onclick="openLightbox('publication_figures/MICCAI2024.PNG')">
           <img src="publication_figures/MICCAI2024.PNG" alt="MICCAI 2024 Figure">
@@ -1017,7 +1010,6 @@
           </div>
         </div>
       </div>
-      
       <div class="pub-item">
         <div class="pub-figure" onclick="openLightbox('publication_figures/MICCAI2023.PNG')">
           <img src="publication_figures/MICCAI2023.PNG" alt="MICCAI Challenge 2023 Figure">
@@ -1033,10 +1025,9 @@
           </div>
         </div>
       </div>
-      
       <div class="pub-item">
         <div class="pub-figure" onclick="openLightbox('publication_figures/PhotonicsWest2022.PNG')">
-          <img src="publication_figures/PhotonicsWest2022.PNG" alt="SPIE 2022 Figure">
+          <img src="publication_figures/PhotonicsWest2022.PNG" alt="SPIE Photonics West 2022 Figure">
         </div>
         <div class="pub-content">
           <div class="pub-venue">SPIE Photonics West 2022</div>
@@ -1049,14 +1040,13 @@
           </div>
         </div>
       </div>
-      
       <div class="pub-item">
         <div class="pub-figure" onclick="openLightbox('publication_figures/ISMRM2020.png')">
-          <img src="publication_figures/ISMRM2020.png" alt="ISMRM 2020 Figure">
+          <img src="publication_figures/ISMRM2020.png" alt="ISMRM & SMRT 2020 Figure">
         </div>
         <div class="pub-content">
           <div class="pub-venue">ISMRM & SMRT 2020</div>
-          <h3 class="pub-title">Are Two MR Images Enough to Generate the Third One Accurately? — Clinically Feasible Fat Suppression of Lumbar Spine MRI</h3>
+          <h3 class="pub-title">Are Two MR Images Enough to Generate the Third One Accurately? – Clinically Feasible Fat Suppression of Lumbar Spine MRI from T1w and T2w Images Only</h3>
           <p class="pub-authors">
             Sewon Kim, Hanbyol Jang, <span class="me">Kyungwon Kim</span>, Hyeon Gyu Kim, Young Han Lee, Sungjun Kim, and Dosik Hwang
           </p>
@@ -1072,6 +1062,13 @@
   <section id="research">
     <h2>Research</h2>
     <div class="research-grid">
+      <div class="research-card">
+        <span class="research-tag">Robotics</span>
+        <h3>Surgical Robotics & Robot Learning</h3>
+        <p>Vision-Language-Action (VLA) models and world models for autonomous and humanoid surgical-assistant robots.</p>
+        <div class="research-logos">
+        </div>
+      </div>
       <div class="research-card">
         <span class="research-tag">Multimodal</span>
         <h3>Multi-modal Cancer Prognosis Prediction</h3>
@@ -1142,19 +1139,19 @@
     <h2>Awards</h2>
     <div class="awards-grid">
       <div class="award-item">
-        <div class="award-icon"><i class="fas fa-trophy"></i></div>
-        <div class="award-content">
-          <h4>MICCAI 2023 SEG.A. Challenge</h4>
-          <p>3rd Place — Aortic Vessel Segmentation</p>
-          <span class="award-year">Vancouver, 2023</span>
-        </div>
-      </div>
-      <div class="award-item">
         <div class="award-icon"><i class="fas fa-award"></i></div>
         <div class="award-content">
           <h4>Yonsei Medical Center Big Data Challenge</h4>
           <p>Challenge Award</p>
           <span class="award-year">Seoul, 2024</span>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon"><i class="fas fa-trophy"></i></div>
+        <div class="award-content">
+          <h4>MICCAI 2023 SEG.A. Challenge</h4>
+          <p>3rd Place — Aortic Vessel Segmentation</p>
+          <span class="award-year">Vancouver, 2023</span>
         </div>
       </div>
     </div>
@@ -1229,7 +1226,6 @@
   <!-- Footer -->
   <footer>
     <p>© Kyungwon Kim · 🇰🇷</p>
-    <!-- <p class="clock" id="clock"></p> -->
     <p class="clock" id="clockKST"></p>
     <p class="clock" id="clockUTC"></p>
   </footer>
@@ -1245,9 +1241,7 @@
     function toggleMenu() {
       const menu = document.getElementById('mobileMenu');
       const icon = document.querySelector('.menu-toggle i');
-      
       menu.classList.toggle('active');
-      
       if (menu.classList.contains('active')) {
         icon.classList.remove('fa-bars');
         icon.classList.add('fa-times');
@@ -1260,7 +1254,6 @@
     function closeMenu() {
       const menu = document.getElementById('mobileMenu');
       const icon = document.querySelector('.menu-toggle i');
-      
       menu.classList.remove('active');
       icon.classList.remove('fa-times');
       icon.classList.add('fa-bars');
@@ -1270,7 +1263,6 @@
     document.addEventListener('click', function(e) {
       const menu = document.getElementById('mobileMenu');
       const menuToggle = document.querySelector('.menu-toggle');
-      
       if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
         closeMenu();
       }
@@ -1280,7 +1272,6 @@
     function toggleTheme() {
       const body = document.body;
       const icon = document.querySelector('.theme-toggle i');
-      
       if (body.getAttribute('data-theme') === 'dark') {
         body.removeAttribute('data-theme');
         icon.classList.remove('fa-sun');
@@ -1298,7 +1289,6 @@
     (function() {
       const savedTheme = localStorage.getItem('theme');
       const icon = document.querySelector('.theme-toggle i');
-      
       if (savedTheme === 'dark') {
         document.body.setAttribute('data-theme', 'dark');
         icon.classList.remove('fa-moon');
@@ -1312,10 +1302,7 @@
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
     });
@@ -1328,66 +1315,29 @@
       lightbox.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
-    
+
     function closeLightbox() {
       const lightbox = document.getElementById('lightbox');
       lightbox.classList.remove('active');
       document.body.style.overflow = '';
     }
-    
-    // ESC 키로 닫기
+
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         closeLightbox();
       }
     });
 
-    // Real-time clock
+    // Real-time clock (KST and UTC)
     function updateClock() {
       const now = new Date();
-
-      // // 접속 위치에 따른 타임존으로 자동 적용
-      // const options = { 
-      //   year: 'numeric', 
-      //   month: 'short', 
-      //   day: 'numeric',
-      //   hour: '2-digit', 
-      //   minute: '2-digit', 
-      //   second: '2-digit',
-      //   hour12: false 
-      // };
-      // document.getElementById('clock').textContent = now.toLocaleString('en-US', options);
-  
-      // KST (한국 시간)
-      const kstOptions = { 
-        year: 'numeric', 
-        month: 'short', 
-        day: 'numeric',
-        hour: '2-digit', 
-        minute: '2-digit', 
-        second: '2-digit',
-        hour12: false,
-        timeZone: 'Asia/Seoul'
-      };
-      document.getElementById('clockKST').textContent = now.toLocaleString('en-US', kstOptions) + ' KST';
-      
-      // UTC
-      const utcOptions = { 
-        year: 'numeric', 
-        month: 'short', 
-        day: 'numeric',
-        hour: '2-digit', 
-        minute: '2-digit', 
-        second: '2-digit',
-        hour12: false,
-        timeZone: 'UTC'
-      };
-      document.getElementById('clockUTC').textContent = now.toLocaleString('en-US', utcOptions) + ' UTC';
+      const base = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+      document.getElementById('clockKST').textContent = now.toLocaleString('en-US', Object.assign({ timeZone: 'Asia/Seoul' }, base)) + ' KST';
+      document.getElementById('clockUTC').textContent = now.toLocaleString('en-US', Object.assign({ timeZone: 'UTC' }, base)) + ' UTC';
     }
-    
+
     updateClock();
     setInterval(updateClock, 1000);
-    
   </script>
 </body>
 </html>

@@ -1,0 +1,342 @@
+{% include '_index_head.html.j2' %}
+{%- macro authors(list) -%}
+{%- for a in list -%}
+{%- if a == profile.name %}<span class="me">{{ a }}</span>{% else %}{{ a }}{% endif -%}
+{%- if not loop.last %}{% if loop.revindex == 2 %}, and {% else %}, {% endif %}{% endif -%}
+{%- endfor -%}
+{%- endmacro -%}
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">{{ profile.name }}</a>
+      <div class="nav-links">
+{%- for id, label in nav %}
+        <a href="#{{ id }}">{{ label }}</a>
+{%- endfor %}
+        <a href="cv.html" target="_blank" rel="noopener">CV</a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+{%- for id, label in nav %}
+    <a href="#{{ id }}" onclick="closeMenu()">{{ label }}</a>
+{%- endfor %}
+    <a href="cv.html" target="_blank" rel="noopener" onclick="closeMenu()">CV</a>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>{{ profile.name }}{{ profile.suffix }}</h1>
+        <p class="subtitle">{{ profile.headline }}</p>
+        <p class="bio">
+{%- for p in bio %}
+          {{ p }}
+          <br><br>
+{%- endfor %}
+          <strong>{{ bio_closing }}</strong>
+        </p>
+        <div class="hero-links">
+          <a href="mailto:{{ profile.email }}"><i class="fas fa-envelope"></i> Email</a>
+          <a href="https://github.com/{{ profile.github }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          <a href="{{ profile.linkedin }}" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="{{ profile.scholar }}" target="_blank"><i class="fas fa-graduation-cap"></i> Scholar</a>
+          <a href="{{ profile.lab_url }}" target="_blank"><i class="fas fa-flask"></i> {{ profile.lab_name }}</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="{{ profile.photo }}" alt="{{ profile.name }}">
+      </div>
+    </div>
+  </header>
+
+  <!-- News Section -->
+  <section id="news">
+    <h2>News</h2>
+    <div class="news-list">
+{%- for n in news %}
+      <div class="news-item">
+        <span class="news-date">{{ n.date }}</span>
+        <p class="news-content">
+          {{ n.text }}
+        </p>
+      </div>
+{%- endfor %}
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+{%- for x in experience %}
+      <div class="timeline-item">
+        <div class="timeline-date">{{ x.start }} — {{ x.end }}</div>
+        <div class="timeline-title">{{ x.role }}</div>
+        <div class="timeline-subtitle">{{ x.unit ~ ', ' if x.unit }}{{ x.org }}, {{ x.location }}</div>
+{%- if x.bullets %}
+        <div class="timeline-desc">{{ x.bullets | join(' ') }}</div>
+{%- endif %}
+      </div>
+{%- endfor %}
+    </div>
+  </section>
+
+  <!-- Publications Section -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub-list">
+{%- for p in publications %}
+      <div class="pub-item">
+{%- if p.figure %}
+        <div class="pub-figure" onclick="openLightbox('{{ p.figure }}')">
+          <img src="{{ p.figure }}" alt="{{ p.venue }} {{ p.year }} Figure">
+        </div>
+{%- endif %}
+        <div class="pub-content">
+          <div class="pub-venue">{{ p.venue }} {{ p.year }}{{ ' · ' ~ p.metric if p.metric }}</div>
+          <h3 class="pub-title">{{ p.title }}</h3>
+          <p class="pub-authors">
+            {{ authors(p.authors) }}
+          </p>
+          <div class="pub-links">
+{%- if p.paper %}
+            <a href="{{ p.paper.url }}" target="_blank"><i class="fas fa-link"></i> URL</a>
+{%- endif %}
+{%- if p.code %}
+            <a href="{{ p.code }}" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+{%- endif %}
+          </div>
+        </div>
+      </div>
+{%- endfor %}
+    </div>
+  </section>
+
+  <!-- Research Section -->
+  <section id="research">
+    <h2>Research</h2>
+    <div class="research-grid">
+{%- for r in research_cards %}
+      <div class="research-card">
+        <span class="research-tag">{{ r.tag }}</span>
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.text }}</p>
+        <div class="research-logos">
+{%- for l in r.logos %}
+          <img src="{{ logos[l].src }}" alt="{{ logos[l].alt }}">
+{%- endfor %}
+        </div>
+      </div>
+{%- endfor %}
+    </div>
+  </section>
+
+  <!-- Awards Section -->
+  <section id="awards">
+    <h2>Awards</h2>
+    <div class="awards-grid">
+{%- for a in awards %}
+      <div class="award-item">
+        <div class="award-icon"><i class="fas {{ a.icon or 'fa-award' }}"></i></div>
+        <div class="award-content">
+          <h4>{{ a.home_title }}</h4>
+          <p>{{ a.home_text }}</p>
+          <span class="award-year">{{ a.city }}, {{ a.year }}</span>
+        </div>
+      </div>
+{%- endfor %}
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="timeline">
+{%- for e in education %}
+      <div class="timeline-item">
+        <div class="timeline-date">{{ e.start }} — {{ e.end }}</div>
+        <div class="timeline-title">{{ e.degree }}</div>
+        <div class="timeline-subtitle">{{ e.school }}, {{ e.location }}</div>
+      </div>
+{%- endfor %}
+    </div>
+  </section>
+
+  <!-- CV Download -->
+  <section>
+    <div class="cv-section">
+      <h3>Curriculum Vitae</h3>
+      <p>View or download my full CV for detailed information about my research, publications, and experience.</p>
+      <a href="cv.html" class="cv-button" target="_blank" rel="noopener">
+        <i class="fas fa-file-lines"></i> View CV
+      </a>
+      <a href="assets/CV.pdf" class="cv-button cv-button-outline" download="{{ profile.name | replace(' ', '_') }}_CV.pdf">
+        <i class="fas fa-download"></i> Download PDF
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div>
+          <h4>Email</h4>
+          <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <h4>Office</h4>
+          <p>{{ profile.office | join('<br>') }}</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fab fa-github"></i></div>
+        <div>
+          <h4>GitHub</h4>
+          <a href="https://github.com/{{ profile.github }}" target="_blank">github.com/{{ profile.github }}</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+        <div>
+          <h4>LinkedIn</h4>
+          <a href="{{ profile.linkedin }}" target="_blank">{{ profile.linkedin | replace('https://www.', '') }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© {{ profile.name }} · 🇰🇷</p>
+    <p class="clock" id="clockKST"></p>
+    <p class="clock" id="clockUTC"></p>
+  </footer>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightbox-img" src="" alt="Enlarged figure">
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.querySelector('.menu-toggle i');
+      menu.classList.toggle('active');
+      if (menu.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    function closeMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.querySelector('.menu-toggle i');
+      menu.classList.remove('active');
+      icon.classList.remove('fa-times');
+      icon.classList.add('fa-bars');
+    }
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('mobileMenu');
+      const menuToggle = document.querySelector('.menu-toggle');
+      if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    // Theme toggle
+    function toggleTheme() {
+      const body = document.body;
+      const icon = document.querySelector('.theme-toggle i');
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+        localStorage.setItem('theme', 'light');
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    // Load saved theme
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const icon = document.querySelector('.theme-toggle i');
+      if (savedTheme === 'dark') {
+        document.body.setAttribute('data-theme', 'dark');
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+      }
+    })();
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Lightbox
+    function openLightbox(imgSrc) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = imgSrc;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    // Real-time clock (KST and UTC)
+    function updateClock() {
+      const now = new Date();
+      const base = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+      document.getElementById('clockKST').textContent = now.toLocaleString('en-US', Object.assign({ timeZone: 'Asia/Seoul' }, base)) + ' KST';
+      document.getElementById('clockUTC').textContent = now.toLocaleString('en-US', Object.assign({ timeZone: 'UTC' }, base)) + ' UTC';
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
