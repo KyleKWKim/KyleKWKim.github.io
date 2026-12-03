@@ -1,0 +1,174 @@
+{% include '_cv_head.html.j2' %}
+{%- macro authors(list) -%}
+{%- for a in list -%}
+{%- if a == profile.name %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif -%}
+{%- if not loop.last %}{% if loop.revindex == 2 %}, and {% else %}, {% endif %}{% endif -%}
+{%- endfor -%}
+{%- endmacro -%}
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <a href="./"><i class="fas fa-arrow-left"></i> <span>Home</span></a>
+      <div class="actions">
+        <button onclick="toggleTheme()" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <a href="assets/CV.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> <span class="label-long">Open PDF</span></a>
+        <a class="download" href="assets/CV.pdf" download="{{ profile.name | replace(' ', '_') }}_CV.pdf"><i class="fas fa-download"></i> Download PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+
+    <header class="cv-header">
+      <h1>{{ profile.name }}{{ profile.suffix }}</h1>
+      <div class="role">{{ profile.cv_headline | default(profile.headline) | replace('&', '&amp;') }}</div>
+      <div class="contact">
+        <span><i class="fas fa-envelope"></i><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></span>
+        <span><i class="fas fa-globe"></i><a href="{{ profile.website }}">{{ profile.website | replace('https://', '') }}</a></span>
+        <span><i class="fab fa-github"></i><a href="https://github.com/{{ profile.github }}">{{ profile.github }}</a></span>
+        <span><i class="fas fa-graduation-cap"></i><a href="{{ profile.scholar | replace('&', '&amp;') }}">Google Scholar</a></span>
+        <span><i class="fab fa-linkedin"></i><a href="{{ profile.linkedin }}">LinkedIn</a></span>
+      </div>
+    </header>
+
+    <!-- ===================== SUMMARY ===================== -->
+    <section class="summary">
+      <h2>Summary</h2>
+{%- for p in bio %}
+      <p>{{ p | striptags }}</p>
+{%- endfor %}
+    </section>
+
+    <!-- ===================== PROFESSIONAL EXPERIENCE ===================== -->
+    <section>
+      <h2>Professional Experience</h2>
+{%- for x in experience %}
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">{{ x.org }}{{ ' — ' ~ x.unit if x.unit }}</div>
+          <div class="entry-right">{{ x.location }}</div>
+        </div>
+        <div class="entry-sub"><span>{{ x.role }}</span><span class="entry-right">{{ x.start }} – {{ x.end }}</span></div>
+{%- if x.bullets %}
+        <ul>{% for b in x.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+{%- endif %}
+      </div>
+{%- endfor %}
+    </section>
+
+    <!-- ===================== EDUCATION ===================== -->
+    <section>
+      <h2>Education</h2>
+{%- for e in education %}
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">{{ e.degree }}</div>
+          <div class="entry-right">{{ e.location }}</div>
+        </div>
+        <div class="entry-sub"><span>{{ e.school }}{{ ' (' ~ e.detail ~ ')' if e.detail }}</span><span class="entry-right">{{ e.start }} – {{ e.end }}</span></div>
+      </div>
+{%- endfor %}
+    </section>
+
+    <!-- ===================== RESEARCH AREAS ===================== -->
+    <section>
+      <h2>Research Areas</h2>
+{%- for r in research_areas %}
+      <div class="entry">
+        <div class="entry-head"><div class="entry-title">{{ r.title }}</div><div class="entry-right">{% if r.tag %}<span class="tag">{{ r.tag }}</span>{% endif %}</div></div>
+        <ul>{% for b in r.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      </div>
+{%- endfor %}
+    </section>
+
+    <!-- ===================== PUBLICATIONS ===================== -->
+    <section>
+      <h2>Publications</h2>
+{%- for p in publications %}
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">{{ p.title }}</div>
+          <div class="entry-right">{{ p.venue | replace('&', '&amp;') }} {{ p.year }}</div>
+        </div>
+        <div class="entry-sub"><span class="pub-authors">{{ authors(p.authors) }}</span><span class="entry-right">{{ p.date }}{{ ', ' ~ p.location if p.location }}</span></div>
+        {%- set extras = [p.metric, p.note] | select | list %}
+        <div class="pub-links">{% if extras %}{{ extras | join(' · ') }} · {% endif %}{% if p.paper %}<a href="{{ p.paper.url }}">{{ p.paper.label | default('Paper') }}</a>{% endif %}{% if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}</div>
+      </div>
+{%- endfor %}
+    </section>
+
+    <!-- ===================== PATENTS ===================== -->
+    <section class="row-list">
+      <h2>Patents</h2>
+{%- for p in patents %}
+      <div class="entry">
+        <span class="year">{{ p.year }}</span>
+        <span>{{ p.text }}</span>
+        <span class="entry-right">{{ p.country }}</span>
+      </div>
+{%- endfor %}
+    </section>
+
+    <!-- ===================== RESEARCH EXPERIENCE ===================== -->
+    <section>
+      <h2>Research Experience</h2>
+{%- for r in research_experience %}
+      <div class="entry">
+        <div class="entry-head"><div class="entry-title">{{ r.title }}</div><div class="entry-right">{{ r.location }}</div></div>
+        <div class="entry-sub"><span>{{ r.org }}</span><span class="entry-right">{{ r.start }} – {{ r.end }}</span></div>
+{%- if r.bullets %}
+        <ul>{% for b in r.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+{%- endif %}
+      </div>
+{%- endfor %}
+    </section>
+
+    <!-- ===================== TEACHING EXPERIENCE ===================== -->
+    <section>
+      <h2>Teaching Experience</h2>
+      <p class="pub-authors" style="margin-bottom:0.6rem;">{{ teaching.intro }}</p>
+{%- for t in teaching.courses %}
+      <div class="entry">
+        <div class="entry-head"><div class="entry-title">{{ t.title }}{% if t.tag %} <span class="tag">{{ t.tag }}</span>{% endif %}</div><div class="entry-right">{{ t.start }} – {{ t.end }}</div></div>
+      </div>
+{%- endfor %}
+    </section>
+
+    <!-- ===================== AWARDS ===================== -->
+    <section class="row-list">
+      <h2>Awards</h2>
+{%- for a in awards %}
+      <div class="entry">
+        <span class="year">{{ a.year }}</span>
+        <span>{{ a.cv }}</span>
+        <span class="entry-right">{{ a.location }}</span>
+      </div>
+{%- endfor %}
+    </section>
+
+    <div class="updated">
+      <span>{{ profile.name }} · Curriculum Vitae</span>
+      <span id="updated">Last updated: {{ build_date }}</span>
+    </div>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      var b = document.body, i = document.querySelector('.toolbar button i');
+      var dark = b.getAttribute('data-theme') === 'dark';
+      if (dark) { b.removeAttribute('data-theme'); i.className = 'fas fa-moon'; }
+      else { b.setAttribute('data-theme', 'dark'); i.className = 'fas fa-sun'; }
+      try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
+    }
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t === 'dark') {
+        document.body.setAttribute('data-theme', 'dark');
+        document.querySelector('.toolbar button i').className = 'fas fa-sun';
+      }
+    })();
+  </script>
+</body>
+</html>
